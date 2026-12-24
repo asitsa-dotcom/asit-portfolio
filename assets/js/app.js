@@ -193,26 +193,166 @@
   const avColors = ['#c8f26a', '#e9b949', '#8fd3ff', '#f4a3c0', '#b9a7ff', '#9ee6c2'];
   $('#reviewsGrid').innerHTML = A.reviews.map((r, i) => `<figure class="review rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><q>${esc(r.q)}</q><figcaption class="who"><span class="av" style="background:${avColors[i % avColors.length]}">${esc(r.i)}</span><span><strong>${esc(r.n)}</strong><span>${esc(r.r)}</span></span></figcaption></figure>`).join('');
 
-  /* ---------- Nav / drawer / dock ---------- */
+  /* ---------- Nav / drawer ---------- */
   window.addEventListener('scroll', () => nav.classList.toggle('on', window.scrollY > 40), { passive: true });
-  nav.classList.toggle('on', window.scrollY > 40);
   burger.addEventListener('click', () => { const o = drawer.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
   drawer.addEventListener('click', (e) => { if (e.target.tagName === 'A') closeDrawer(); });
 
-  const dockItems = $$('.dock a');
-  const sections = dockItems.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-  const linkBySec = {}; dockItems.forEach((a) => { linkBySec[a.getAttribute('href').slice(1)] = a; });
-  function onScroll() {
-    const y = window.scrollY + window.innerHeight * 0.4; let cur = null;
-    sections.forEach((s) => { if (s.offsetTop <= y) cur = s.id; });
-    dockItems.forEach((a) => a.classList.toggle('active', a === linkBySec[cur]));
-    const navLinks = $$('.nav-links a');
-    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  /* ---------- Horizontal section router ---------- */
+  const track = $('#main');
+  const panels = $$('.panel', track);
+  const ids = panels.map((p) => p.id);
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const prevBtn = $('#prevPanel'), nextBtn = $('#nextPanel'), stepCount = $('#stepCount'), prog = $('#navProg');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const topLinks = $$('.nav-links a, .drawer a[href^="#"]');
+  const savedScroll = new Array(panels.length).fill(0);
+  let cur = 0, settle = 0;
+
+  function focusPanel(i) {
+    const p = panels[i];
+    const h = p.querySelector('h1, h2');
+    if (!h) return;
+    h.setAttribute('tabindex', '-1');
+    try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
   }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  function setActiveUI(id, i) {
+    topLinks.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    stepCount.innerHTML = `<b>${pad2(i + 1)}</b> / ${ids.length}`;
+    prevBtn.disabled = i === 0; nextBtn.disabled = i === ids.length - 1;
+    setPointerAccent(panels[i]);
+  }
+
+  function show(i, opts) {
+    opts = opts || {};
+    if (i < 0 || i >= panels.length) return;
+    const prev = cur;
+    savedScroll[prev] = panels[prev].scrollTop;
+    cur = i;
+    const p = panels[i], dir = i >= prev ? 1 : -1;
+    panels.forEach((el, j) => {
+      const on = j === i;
+      el.classList.toggle('is-active', on);
+      if (on) { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
+      else { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); el.classList.remove('enter'); }
+      if (!('inert' in el)) el.style.visibility = (Math.abs(j - i) <= 1 || j === prev) ? '' : 'hidden';
+    });
+    void p.offsetWidth; /* commit styles before transition */
+    track.style.setProperty('--i', i);
+    p.scrollTop = opts.keepScroll ? savedScroll[i] : 0;
+    savedScroll[i] = p.scrollTop;
+    p.classList.add('enter');
+    $$('.rev', p).forEach((el, k) => { el.style.transitionDelay = Math.min(k, 10) * 40 + 'ms'; });
+    clearTimeout(settle);
+    settle = setTimeout(() => p.classList.remove('enter'), 1000);
+    p.dataset.dir = String(dir);
+    if (opts.animate !== false) { prog.classList.add('go'); setTimeout(() => prog.classList.remove('go'), 520); }
+    setActiveUI(p.id, i);
+    closeDrawer();
+    if (opts.focus) setTimeout(() => focusPanel(i), opts.animate === false ? 0 : 60);
+  }
+
+  function go(id, opts) {
+    opts = opts || {};
+    const i = ids.indexOf(id);
+    if (i < 0) return false;
+    if (i === cur && !opts.force) { closeDrawer(); if (opts.focus) focusPanel(i); return true; }
+    if (opts.history !== false) history.pushState({ panel: id }, '', '#' + id);
+    show(i, opts);
+    return true;
+  }
+
+  /* every in-page anchor becomes a panel move */
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey) return;
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!ids.includes(id)) return;
+    e.preventDefault();
+    go(id, { focus: true });
+  });
+  prevBtn.addEventListener('click', () => go(ids[Math.max(0, cur - 1)], { focus: true }));
+  nextBtn.addEventListener('click', () => go(ids[Math.min(ids.length - 1, cur + 1)], { focus: true }));
+  window.addEventListener('popstate', () => {
+    const id = (location.hash || '#hero').slice(1);
+    const i = ids.indexOf(id);
+    if (i >= 0) show(i, { history: false });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target;
+    if (t.closest('input, textarea, select, [contenteditable], video, audio, .sheet, .lightbox, .drawer')) return;
+    if ($('.modal.open') || lb.classList.contains('open')) return;
+    const i = cur + (e.key === 'ArrowRight' ? 1 : -1);
+    if (i >= 0 && i < ids.length) { e.preventDefault(); go(ids[i], { focus: true }); }
+  });
+
 
   /* ---------- Reveal ---------- */
   observeRev();
+
+
+  /* ---------- Custom pointer (fine pointers only) ---------- */
+  const ptrEl = $('#ptr');
+  const finePointer = matchMedia('(pointer: fine)').matches && matchMedia('(hover: hover)').matches;
+  let setPointerAccent = function () {};
+  if (ptrEl && finePointer) {
+    const ring = $('.ptr-ring', ptrEl), inner = $('.ptr-in', ptrEl), dot = $('.ptr-dot', ptrEl), label = $('.ptr-label', ptrEl);
+    ring.appendChild(label);
+    document.documentElement.classList.add('has-ptr');
+    const still = reduceMotion.matches;
+    let x = 0, y = 0, rx = 0, ry = 0, ix = 0, iy = 0, on = false, raf = 0;
+    const tick = () => {
+      const kr = still ? 1 : 0.18, ki = still ? 1 : 0.45;
+      rx += (x - rx) * kr; ry += (y - ry) * kr; ix += (x - ix) * ki; iy += (y - iy) * ki;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      inner.style.transform = `translate3d(${ix}px,${iy}px,0)`;
+      dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+      raf = (Math.abs(x - rx) > 0.3 || Math.abs(y - ry) > 0.3 || Math.abs(x - ix) > 0.3) ? requestAnimationFrame(tick) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') { hidePtr(); return; }
+      x = e.clientX; y = e.clientY;
+      if (!on) { rx = ix = x; ry = iy = y; on = true; ptrEl.classList.add('on'); ptrEl.classList.remove('hide'); }
+      const t = e.target;
+      const field = t.closest && t.closest('input, textarea, select, [contenteditable], video');
+      const card = !field && t.closest && t.closest('[data-slug],[data-full],[data-img],[data-vid],.cert,.shot');
+      const act = !field && t.closest && t.closest('a, button, [role="button"], label, summary');
+      ptrEl.classList.toggle('text', !!field);
+      ptrEl.classList.toggle('hover', !!act && !card);
+      ptrEl.classList.toggle('label', !!card);
+      if (card) label.textContent = card.dataset.slug ? 'OPEN' : (card.dataset.vid ? 'PLAY' : 'VIEW');
+      kick();
+    }, { passive: true });
+    addEventListener('pointerdown', () => ptrEl.classList.add('press'));
+    addEventListener('pointerup', () => ptrEl.classList.remove('press'));
+    function hidePtr() { ptrEl.classList.remove('on'); on = false; }
+    document.addEventListener('mouseleave', hidePtr);
+    document.addEventListener('mouseenter', () => { ptrEl.classList.add('on'); });
+    window.addEventListener('blur', hidePtr);
+    setPointerAccent = (panel) => {
+      const cs = getComputedStyle(panel);
+      ptrEl.style.setProperty('--p1', cs.getPropertyValue('--accent').trim() || 'var(--cyan)');
+      ptrEl.style.setProperty('--p2', cs.getPropertyValue('--accent2').trim() || 'var(--violet-text)');
+    };
+  }
+
+  /* initial section from hash (deep link / refresh) */
+  (function init() {
+    const start = ids.indexOf((location.hash || '#hero').slice(1));
+    track.classList.add('no-anim');
+    show(start < 0 ? 0 : start, { history: false, animate: false });
+    if (location.hash !== '#' + panels[cur].id) history.replaceState({ panel: panels[cur].id }, '', '#' + panels[cur].id);
+    requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('no-anim')));
+  })();
 
   /* ---------- Contact form → mailto (no fake "sent" state) ---------- */
   $('#contactForm').addEventListener('submit', (e) => {

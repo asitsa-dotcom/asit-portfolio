@@ -22,13 +22,13 @@
 <meta name="twitter:title" content="Asit Kumar Sarkar — AI Product Builder">
 <meta name="twitter:description" content="Real, live case studies in AI, web apps and workflow automation — built and deployed independently.">
 <meta name="twitter:image" content="https://asitsarkar.com/assets/web/og-asitsarkar.jpg">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#080B1F">
 <link rel="icon" type="image/png" href="assets/web/favicon.png">
 <link rel="apple-touch-icon" href="assets/web/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +44,16 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<noscript><style>
+  body{overflow:auto!important;height:auto!important}
+  .aurora{position:absolute}
+  #main{position:static!important;display:block!important;transform:none!important;height:auto!important}
+  .panel{height:auto!important;overflow:visible!important}
+  .rev{opacity:1!important;transform:none!important}
+  .step-nav,.ptr,.nav-prog{display:none!important}
+</style></noscript>
+<div class="aurora" aria-hidden="true"></div>
+<a class="skip" href="#hero" data-goto>Skip to content</a>
 
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
@@ -62,10 +71,16 @@
       </ul>
     </nav>
     <div class="nav-cta">
+      <div class="step-nav" aria-label="Section navigation">
+        <button type="button" id="prevPanel" aria-label="Previous section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+        <span class="step-count" id="stepCount" aria-live="polite"><b>01</b> / 15</span>
+        <button type="button" id="nextPanel" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
       <a class="btn btn-lime" href="#contact">Hire me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <span class="nav-prog" id="navProg" aria-hidden="true"></span>
 </header>
 <div class="drawer" id="drawer">
   <a href="#projects">Work</a><a href="#experience">Journey</a><a href="#ai">AI &amp; automation</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#certificates">Certificates</a><a href="#gallery">Creative</a><a href="#media-handling">Media handling</a><a href="#videos">Videos</a><a href="#reviews">Reviews</a>
@@ -74,7 +89,7 @@
 
 <main id="main">
 <!-- ================= HERO ================= -->
-<section class="hero" id="hero">
+<div class="panel" id="hero" data-accent="violet" tabindex="-1" data-n="01"><section class="hero">
   <div class="wrap hero-grid">
     <div>
       <div class="status"><i aria-hidden="true"></i>Open to freelance, remote &amp; consulting</div>
@@ -107,10 +122,10 @@
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true">Scroll</div>
-</section>
+</section></div>
 
 <!-- ================= PROOF / SNAPSHOT ================= -->
-<section class="sec" id="proof">
+<div class="panel" id="proof" data-accent="cyan" tabindex="-1" data-n="02"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -138,10 +153,10 @@
       </aside>
     </div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= JOURNEY ================= -->
-<section class="sec" id="experience">
+<div class="panel" id="experience" data-accent="amber" tabindex="-1" data-n="03"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -169,10 +184,10 @@
       </div>
     </div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= PROJECTS: FEATURED ================= -->
-<section class="sec" id="projects">
+<div class="panel" id="projects" data-accent="coral" tabindex="-1" data-n="04"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -183,10 +198,10 @@
     </div>
     <div class="featured" id="featured"></div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= CATALOGUE ================= -->
-<section class="sec" id="client-work">
+<div class="panel" id="client-work" data-accent="lime" tabindex="-1" data-n="05"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -198,10 +213,10 @@
     <div class="filters rev" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid-cards rev" id="catalogue" aria-live="polite"></div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= AI ================= -->
-<section class="sec" id="ai">
+<div class="panel" id="ai" data-accent="violet" tabindex="-1" data-n="06"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -217,10 +232,10 @@
       <span style="color:var(--muted)">Scripted UI demo</span>
     </div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= SKILLS ================= -->
-<section class="sec" id="skills">
+<div class="panel" id="skills" data-accent="cyan" tabindex="-1" data-n="07"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -233,10 +248,10 @@
     <div class="tech-cloud rev" id="techCloud" aria-label="Tools and platforms"></div>
     <p class="rev" style="margin-top:22px;color:var(--muted);font-family:var(--mono);font-size:12px;line-height:1.8">Certifications: NASSCOM FutureSkills Prime · ADDA 24×7 GenAI for Bangla · POSP Insurance (IRDAI 588) · Hardware Diploma (Computer Hardware &amp; Networking)</p>
   </div>
-</section>
+</section></div>
 
 <!-- ================= SERVICES ================= -->
-<section class="sec" id="services">
+<div class="panel" id="services" data-accent="pink" tabindex="-1" data-n="08"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -247,10 +262,10 @@
     </div>
     <div class="services rev" id="servicesGrid"></div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= CERTIFICATES ================= -->
-<section class="sec" id="certificates">
+<div class="panel" id="certificates" data-accent="amber" tabindex="-1" data-n="09"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -261,10 +276,10 @@
     </div>
     <div class="certs" id="certsGrid"></div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= CREATIVE ================= -->
-<section class="sec" id="gallery">
+<div class="panel" id="gallery" data-accent="pink" tabindex="-1" data-n="10"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -276,10 +291,10 @@
     <div class="tabs rev" id="gTabs" role="group" aria-label="Filter creative work"></div>
     <div class="masonry" id="galleryGrid"></div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= MEDIA HANDLING ================= -->
-<section class="sec" id="media-handling">
+<div class="panel" id="media-handling" data-accent="lime" tabindex="-1" data-n="11"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -302,10 +317,10 @@
       <a class="btn btn-lime" href="https://www.facebook.com/profile.php?id=61590426129116" target="_blank" rel="noopener">Follow on Facebook</a>
     </div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= VIDEOS ================= -->
-<section class="sec" id="videos">
+<div class="panel" id="videos" data-accent="violet" tabindex="-1" data-n="12"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -316,10 +331,10 @@
     </div>
     <div class="videos" id="videosGrid"></div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= TESTIMONIALS ================= -->
-<section class="sec" id="testimonials">
+<div class="panel" id="testimonials" data-accent="coral" tabindex="-1" data-n="13"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -333,10 +348,10 @@
       <a class="btn btn-line" id="fbBtn" href="mailto:asitsa@gmail.com?subject=My%20review%20of%20Asit%20Kumar%20Sarkar%27s%20work">★ Leave a review</a>
     </div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= REVIEWS ================= -->
-<section class="sec" id="reviews">
+<div class="panel" id="reviews" data-accent="amber" tabindex="-1" data-n="14"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -347,10 +362,10 @@
     </div>
     <div class="reviews" id="reviewsGrid"></div>
   </div>
-</section>
+</section></div>
 
 <!-- ================= CONTACT ================= -->
-<section class="sec" id="contact">
+<div class="panel" id="contact" data-accent="cyan" tabindex="-1" data-n="15"><section class="sec">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -393,8 +408,6 @@
     </div>
   </div>
 </section>
-</main>
-
 <footer class="footer">
   <div class="wrap footer-in">
     <span>© 2026 Asit Kumar Sarkar. All rights reserved.</span>
@@ -403,19 +416,9 @@
     </div>
   </div>
 </footer>
+</div>
+</main>
 
-<!-- ================= DOCK ================= -->
-<nav class="dock" aria-label="Quick sections">
-  <a href="#experience" aria-label="Journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="tip">Journey</span></a>
-  <a href="#client-work" aria-label="Client work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg><span class="tip">Client work</span></a>
-  <a href="#services" aria-label="Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a4 4 0 01-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 015.4-5.4l-2.1 2.1-2-2z"/></svg><span class="tip">Services</span></a>
-  <a href="#skills" aria-label="Skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span class="tip">Skills</span></a>
-  <a href="#projects" aria-label="Apps and projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="tip">Apps</span></a>
-  <a href="#videos" aria-label="Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3z"/></svg><span class="tip">Videos</span></a>
-  <a href="#certificates" aria-label="Certificates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="6"/><path d="M9 14l-1 7 4-2 4 2-1-7"/></svg><span class="tip">Certs</span></a>
-  <a href="#reviews" aria-label="Reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="tip">Reviews</span></a>
-  <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="tip">Contact</span></a>
-</nav>
 
 <!-- ================= CASE STUDY SHEET ================= -->
 <div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-label="Case study">
@@ -431,7 +434,10 @@
   <div class="cap"></div>
 </div>
 
+<!-- ================= CUSTOM POINTER (fine pointers only) ================= -->
+<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ring"></span><span class="ptr-in"></span><span class="ptr-dot"></span><span class="ptr-label"></span></div>
+
 <script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>
