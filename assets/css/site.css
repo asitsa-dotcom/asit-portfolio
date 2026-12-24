@@ -367,6 +367,9 @@ a.comm-card{display:block;text-decoration:none;color:inherit;transition:border-c
 a.comm-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .comm-card .ext{font-family:var(--mono);font-size:11px;color:var(--lime);margin-left:6px}
 
+/* ---------- Certificate caption: never clip the date ---------- */
+@media (max-width:620px){.cert .cap{flex-wrap:wrap;row-gap:2px}.cert .cap span{white-space:normal}}
+
 /* ---------- Reveal ---------- */
 .rev{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rev.in{opacity:1;transform:none}
