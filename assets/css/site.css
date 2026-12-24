@@ -404,24 +404,19 @@ a.comm-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .hero-figure .edge{border-color:var(--accent);opacity:.55;box-shadow:0 0 40px -12px rgba(var(--ar),.5)}
 .sec-title{transform-origin:left bottom}
 
-/* Ambient aurora (one fixed layer, cheap; blurred gradients only) */
-.aurora{position:fixed;inset:-15%;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(42vw 42vw at 15% 18%,rgba(124,77,255,.22),transparent 62%),
-    radial-gradient(38vw 38vw at 85% 22%,rgba(32,215,245,.13),transparent 62%),
-    radial-gradient(46vw 46vw at 65% 95%,rgba(244,93,187,.10),transparent 62%);
-  animation:aurora 28s ease-in-out infinite alternate}
-@keyframes aurora{0%{transform:translate3d(0,0,0) scale(1) rotate(0)}100%{transform:translate3d(3%,-3%,0) scale(1.12) rotate(7deg)}}
-
 /* Panel router: horizontal track */
 #main{position:fixed;inset:var(--navh) 0 0 0;display:flex;flex-direction:row;height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));
-  transform:translate3d(calc(var(--i,0) * -100%),0,0);transition:transform var(--dur) var(--ease-panel);will-change:transform;overscroll-behavior-x:none;touch-action:pan-y}
+  transform:translate3d(calc(var(--i,0) * -100%),0,0);transition:transform var(--dur) var(--ease-panel);overscroll-behavior-x:none;touch-action:pan-y}
 #main.no-anim{transition:none}
 .panel{position:relative;flex:0 0 100%;width:100%;max-width:100vw;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;outline:none}
 .panel > .sec{padding:clamp(56px,7vw,104px) 0 clamp(56px,7vw,96px)}
 .panel > .hero{min-height:100%}
-.panel::before{content:"";position:absolute;inset:0 0 auto 0;height:55vh;pointer-events:none;
-  background:radial-gradient(70vw 45vh at 18% 0,rgba(var(--ar),.10),transparent 70%)}
+.panel{background:radial-gradient(60vw 58vh at 50% -15%,rgba(var(--ar),.24),transparent 70%) no-repeat 50% 0/100% 100vh,
+  radial-gradient(45vw 42vh at 18% 115%,rgba(124,77,255,.15),transparent 70%) no-repeat 18% 115%/100% 100vh,
+  radial-gradient(45vw 42vh at 82% 115%,rgba(32,215,245,.11),transparent 70%) no-repeat 82% 115%/100% 100vh,
+  var(--ink);
+  animation:halo 26s ease-in-out infinite alternate}
+@keyframes halo{to{background-position:52% 6%,16% 108%,84% 108%,0 0}}
 .panel > *{position:relative}
 .panel-index{position:absolute;right:var(--gutter);top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(var(--ar),.0);pointer-events:none}
 
@@ -480,6 +475,7 @@ a.comm-card:hover{border-color:rgba(var(--ar),.55);box-shadow:0 18px 44px -26px 
 .ptr-label{position:absolute;inset:-1px;display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.16em;color:var(--paper);opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s var(--ease)}
 .ptr.label .ptr-label{opacity:1;transform:none}
 .ptr.text .ptr-ring,.ptr.text .ptr-in{opacity:.35}
+/* (global .aurora layer removed: each panel paints its own seamless halo) */
 .ptr.hide{opacity:0}
 @media (pointer:fine){
   html.has-ptr body,html.has-ptr a,html.has-ptr button,html.has-ptr [role="button"],html.has-ptr label,html.has-ptr summary,html.has-ptr img{cursor:none}
@@ -540,5 +536,5 @@ a.comm-card:hover{border-color:rgba(var(--ar),.55);box-shadow:0 18px 44px -26px 
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rev,.sec-title{opacity:1;transform:none;clip-path:none}
   #main{transition:none!important}
-  .aurora,.panel::before{animation:none!important}
+  .panel{animation:none!important}
 }
