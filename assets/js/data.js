@@ -453,7 +453,8 @@ window.AKS = (function () {
       cat: 'ai',
       catLabel: 'AI video creation',
       project: 'omnidel',
-      alt: 'Vertical ad of a woman artisan carving with a screen-overlay showing the MahAcharya'
+      alt: 'Vertical ad of a woman artisan carving with a screen-overlay showing the MahAcharya',
+      captionBurn: true
     },
     {
       id: 'ektu-fire-dekha',
@@ -500,7 +501,7 @@ window.AKS = (function () {
     { name: 'GrowVanta — Business Growth & AI Strategy', platform: 'Facebook Page', meta: '15 Followers · Marketing Agency', badge: 'Founder & Admin', img: 'assets/web/media-growvanta-page.webp', alt: 'GrowVanta Facebook Page managed by Asit Kumar Sarkar' },
     { name: 'Sankharitola Durgotsab Samiti', platform: 'Facebook Group', meta: '216 Members · Public Group', badge: 'Admin', img: 'assets/web/media-sankharitola-group.webp', alt: 'Sankharitola Durgotsab Samiti Facebook Group' },
     { name: 'Santosh Mitro Square', platform: 'Facebook Group', meta: '6.6K Members · Private Group', badge: 'Admin', img: 'assets/web/media-santosh-mitro-square.webp', alt: 'Santosh Mitro Square Facebook Group' },
-    { name: 'Sankaritola Durgotsab Samity', platform: 'YouTube', meta: '38 Subscribers · Cultural content', badge: 'Content & Promotion', img: 'assets/web/media-youtube-channel.webp', alt: 'Sankharitola Durgotsab Samity YouTube channel' }
+    { name: 'Sankaritola Durgotsab Samity', platform: 'YouTube', meta: '38 Subscribers · Cultural content', badge: 'Content & Promotion', img: 'assets/web/media-youtube-channel.webp', alt: 'Sankharitola Durgotsab Samity YouTube channel', url: 'https://www.youtube.com/channel/UCwoEuWXsVSUtLaLj3nEngjA' }
   ];
 
   /* ---------------- Certificates (all preserved) ---------------- */

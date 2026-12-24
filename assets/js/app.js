@@ -176,7 +176,7 @@
   /* ---------- Videos ---------- */
   function videoCard(v) {
     if (!v) return '';
-    return `<button class="video-card rev" type="button" data-vid="${esc(v.id)}" aria-label="Play video: ${esc(v.title)}">
+    return `<button class="video-card rev${v.captionBurn ? ' has-caption' : ''}" type="button" data-vid="${esc(v.id)}" aria-label="Play video: ${esc(v.title)}">
       <img src="${esc(v.poster)}" alt="${esc(v.alt)}" loading="lazy">
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
       <span class="meta"><strong>${esc(v.title)}</strong><span>${esc(v.sub)} · ${esc(v.catLabel)}</span></span>
@@ -187,7 +187,7 @@
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-vid]'); if (b && !b.closest('#videosGrid') && !b.closest('.sheet')) window.AKS.openVideo(b.dataset.vid); });
 
   /* ---------- Community ---------- */
-  $('#communityGrid').innerHTML = A.community.map((c) => `<div class="comm-card rev"><img src="${esc(c.img)}" alt="${esc(c.alt)}" loading="lazy" width="1280" height="466"><div class="b"><div class="pl">${esc(c.platform)}</div><h3>${esc(c.name)}</h3><div class="m">${esc(c.meta)}</div><span class="bd">${esc(c.badge)}</span></div></div>`).join('');
+  $('#communityGrid').innerHTML = A.community.map((c) => { const inner = `<img src="${esc(c.img)}" alt="${esc(c.alt)}" loading="lazy" width="1280" height="466"><div class="b"><div class="pl">${esc(c.platform)}</div><h3>${esc(c.name)}${c.url ? '<span class="ext" aria-hidden="true">↗</span>' : ''}</h3><div class="m">${esc(c.meta)}</div><span class="bd">${esc(c.badge)}</span></div>`; return c.url ? `<a class="comm-card rev" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="${esc(c.name)} on YouTube (opens in new tab)">${inner}</a>` : `<div class="comm-card rev">${inner}</div>`; }).join('');
 
   /* ---------- Reviews (verbatim) ---------- */
   const avColors = ['#c8f26a', '#e9b949', '#8fd3ff', '#f4a3c0', '#b9a7ff', '#9ee6c2'];
