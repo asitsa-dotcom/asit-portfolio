@@ -833,3 +833,4 @@ a.comm-card:hover{border-color:rgba(var(--ar),.55);box-shadow:0 18px 44px -26px 
 .hero .hero-lede{margin-bottom:6px}
 /* cert caption: never clip (v6) */
 .cert .cap{flex-wrap:wrap;row-gap:2px}
+.cert .cap .iss{white-space:normal;overflow-wrap:anywhere}
