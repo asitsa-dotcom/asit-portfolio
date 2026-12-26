@@ -22,6 +22,19 @@
     return `<span class="pill ${s.tone}"><i></i>${esc(s.label)}</span>`;
   };
   const ext = (href, label) => (href ? `<a class="ext" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>` : '');
+  /* Project thumbnails: genuine captures, see assets/data/project-thumbs.json */
+  const TH = (window.AKS_THUMBS || {}).projects || {};
+  const STATUS_LABEL = { live: 'Live', 'live-limited': 'Live \u00b7 early access', prototype: 'Prototype', staging: 'Staging', 'repo-only': 'Repository only', template: 'Template / experiment' };
+  const thumb = (p, eager) => {
+    const t = TH[p.slug];
+    if (!t) return '';
+    const b = t.thumb_800, f = t.thumb_1600;
+    return `<figure class="thumb" data-c="${esc(t.composition || 'browser')}">
+        <img src="${esc(b)}" srcset="${esc(b)} 800w, ${esc(f)} 1600w" sizes="(max-width:620px) 92vw, (max-width:1100px) 46vw, 30vw" width="800" height="500" alt="${esc(t.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+        <figcaption class="thumb-badge" data-tone="${esc(p.status)}">${esc(STATUS_LABEL[p.status] || p.status)}</figcaption>
+        <span class="thumb-cta" aria-hidden="true">View case study <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </figure>`;
+  };
 
   /* ---------- Snapshot counters (computed, not hard-coded) ---------- */
   const stats = [
@@ -41,6 +54,7 @@
   $('#featured').innerHTML = featured.map((p, i) => `
     <article class="feat rev" tabindex="0" role="button" data-slug="${p.slug}" aria-label="Open case study: ${esc(p.title)}">
       <div class="no">${pad(i + 1)}</div>
+      ${thumb(p, i < 2)}
       <div>
         <div class="kicker">${esc(p.kicker)}</div>
         <h3>${esc(p.title)}</h3>
@@ -62,6 +76,7 @@
     const list = A.projects.filter((p) => f === 'all' || p.category === f);
     $('#catalogue').innerHTML = list.map((p) => `
       <article class="card" tabindex="0" role="button" data-slug="${p.slug}" aria-label="Open details: ${esc(p.title)}">
+        ${thumb(p, false)}
         <div class="top"><div><div class="kicker">${esc(p.kicker)} · ${esc(catLabel[p.category] || '')}</div><h3>${esc(p.title)}</h3></div>${pill(p.status)}</div>
         <p>${esc(p.summary)}</p>
         <div class="foot">${ext(p.live, 'Live ↗')}${ext(p.source, 'Source ↗')}<span class="ev">${esc(p.evidence)}</span></div>
