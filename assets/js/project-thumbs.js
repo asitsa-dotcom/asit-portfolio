@@ -315,7 +315,10 @@ window.AKS_THUMBS = {
      500
     ]
    },
-   "composition": "duo"
+   "composition": "duo",
+   "demo_data": true,
+   "demo_label": "Prototype · Demo Data",
+   "demo_note": "Local render of the repository running on built-in demo data; not a production deployment."
   },
   "omnidel-frontend": {
    "id": "omnidel-frontend",
@@ -336,7 +339,10 @@ window.AKS_THUMBS = {
      500
     ]
    },
-   "composition": "browser"
+   "composition": "browser",
+   "demo_data": true,
+   "demo_label": "Prototype · Demo Data",
+   "demo_note": "Local render of the repository running on built-in demo data; not a production deployment."
   },
   "omnidel-saas": {
    "id": "omnidel-saas",
@@ -357,7 +363,10 @@ window.AKS_THUMBS = {
      500
     ]
    },
-   "composition": "browser"
+   "composition": "browser",
+   "demo_data": true,
+   "demo_label": "Prototype · Demo Data",
+   "demo_note": "Local render of the repository running on built-in demo data; not a production deployment."
   },
   "bks-amul-gobardhan": {
    "id": "bks-amul-gobardhan",
@@ -441,7 +450,9 @@ window.AKS_THUMBS = {
      500
     ]
    },
-   "composition": "photo"
+   "composition": "photo",
+   "verified_live_url": "https://guru-purnima-event.vercel.app/",
+   "verified_live_url_source": "og:url in repo index.html; HTTP 200, title and images match repo (2026-12-27)"
   },
   "nibedita-profile": {
    "id": "nibedita-profile",

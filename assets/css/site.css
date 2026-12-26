@@ -605,3 +605,10 @@ a.comm-card:hover{border-color:rgba(var(--ar),.55);box-shadow:0 18px 44px -26px 
 }
 @media (hover:none){.thumb-cta{display:none}.feat .thumb-cta{display:inline-flex;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.thumb img{transition:none}}
+
+/* Demo-data transparency marker (repository-rendered demo data only) */
+.thumb-demo{position:absolute;z-index:2;bottom:10px;left:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 8px;border-radius:6px;color:var(--amber);background:rgba(8,11,31,.78);border:1px solid rgba(255,184,107,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.feat .thumb-demo{font-size:9.5px;padding:3px 7px}
+@media (max-width:620px){.thumb-demo{font-size:9px;padding:3px 6px;bottom:8px;left:8px}}
+.thumb:has(.thumb-demo) .thumb-cta{font-size:10.5px;padding:6px 9px;white-space:nowrap}

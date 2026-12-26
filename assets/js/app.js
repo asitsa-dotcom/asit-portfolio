@@ -32,7 +32,8 @@
     return `<figure class="thumb" data-c="${esc(t.composition || 'browser')}">
         <img src="${esc(b)}" srcset="${esc(b)} 800w, ${esc(f)} 1600w" sizes="(max-width:620px) 92vw, (max-width:1100px) 46vw, 30vw" width="800" height="500" alt="${esc(t.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
         <figcaption class="thumb-badge" data-tone="${esc(p.status)}">${esc(STATUS_LABEL[p.status] || p.status)}</figcaption>
-        <span class="thumb-cta" aria-hidden="true">View case study <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        ${t.demo_data ? `<span class="thumb-demo" title="${esc(t.demo_note || '')}">${esc(t.demo_label || 'Prototype · Demo Data')}</span>` : ''}
+        <span class="thumb-cta" aria-hidden="true">${t.demo_data ? 'Case study' : 'View case study'} <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </figure>`;
   };
 
